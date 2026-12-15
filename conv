@@ -1,0 +1,12 @@
+#!/bin/bash
+# Convert <subname>.idx/.sub to <subname>.srt, owned like the .idx file.
+
+set -e
+
+if [ $# -lt 1 ]; then
+    echo "usage: conv <subname>  (without .idx/.sub ending)" >&2
+    exit 1
+fi
+
+vobsub2srt --blacklist "|\/_~<>" --verbose "$1"
+chown "$(stat -c %u:%g "$1.idx")" "$1.srt"

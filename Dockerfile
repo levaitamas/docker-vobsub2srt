@@ -31,7 +31,10 @@ RUN apk add --no-cache bash wget ca-certificates git cmake make pkgconf g++ tiff
     && strip /usr/local/bin/vobsub2srt \
     && apk del git wget ca-certificates cmake make pkgconf g++
 
-RUN echo "cd /subs" > /root/.bashrc \
-    && echo "conv() { vobsub2srt --blacklist \"|\/_~<>\" --verbose \"\$1\" && chown 1000:1000 \"\$1.srt\"; }" >> /root/.bashrc
+COPY --chmod=755 conv /usr/local/bin/conv
+
+WORKDIR /subs
+
+RUN echo "cd /subs" > /root/.bashrc
 
 CMD ["/bin/bash"]

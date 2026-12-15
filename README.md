@@ -25,13 +25,15 @@ sudo docker run -it --rm -v /path-to-subs:/subs levaitamas/vobsub2srt conv <subf
 
 Assuming you have copied the subfile.idx and subfile.sub files in `/tmp/subtitles`
 
-#### With bashrc
+#### With conv
 
 ```shell
 conv subfile
 ```
 
-#### Without bashrc
+`conv` writes `subfile.srt` in `/subs` and gives it the same owner as `subfile.idx`.
+
+#### Without conv
 
 ```shell
 cd /subs
